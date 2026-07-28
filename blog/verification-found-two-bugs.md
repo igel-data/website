@@ -32,7 +32,7 @@ Concurrency bugs live exactly where your imagination runs out. They appear only 
 2. Record the full history of what happened.
 3. Check that the history obeys a **property** that must *always* hold — no matter the interleaving.
 
-You don't predict the bug. You define what "correct" means, throw chaos at the system, and let the checker find any history that violates correctness. This is the idea behind [Jepsen](https://jepsen.io/), the well-known distributed-systems testing framework. I wanted that idea in a lighter form for embedded libraries, so I built a scoped-down version — call it Jepsen Lite.
+You don't predict the bug. You define what "correct" means, throw chaos at the system, and let the checker find any history that violates correctness. This is the idea behind [Jepsen](https://jepsen.io/), the well-known distributed-systems testing framework. I wanted that idea in a lighter form for embedded libraries, so I built a scoped-down version — call it [Jepsen Lite](https://github.com/igel-data/jepsen-lite).
 
 The workload that broke IgelDB is the classic one: a **bank**.
 
