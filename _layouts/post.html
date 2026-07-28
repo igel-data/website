@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
+  <title>{{ page.title | escape }} — Igel Data</title>
+  <link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/logo.png' | relative_url }}" alt="">
+        <span>Igel Data</span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ '/blog/' | relative_url }}" aria-current="page">Blog</a>
+        <a href="mailto:contact@igel-data.com">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article class="article">
+      <a class="back-link" href="{{ '/blog/' | relative_url }}">← All articles</a>
+
+      <header class="article-header">
+        {% if page.category %}<p class="eyebrow">{{ page.category }}</p>{% endif %}
+        <h1>{{ page.title }}</h1>
+        <p class="article-meta">
+          {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}
+          {% if page.date and page.read_time %} · {% endif %}
+          {% if page.read_time %}{{ page.read_time }}{% endif %}
+        </p>
+        {% if page.description %}<p class="article-lead">{{ page.description }}</p>{% endif %}
+      </header>
+
+      <div class="article-body">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Igel Data</p>
+      <a href="mailto:contact@igel-data.com">Discuss a data system →</a>
+    </div>
+  </footer>
+
+  {% if page.mermaid %}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    document.querySelectorAll("pre > code.language-mermaid").forEach((code) => {
+      const diagram = document.createElement("pre");
+      diagram.className = "mermaid";
+      diagram.textContent = code.textContent;
+      code.parentElement.replaceWith(diagram);
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#f1edff",
+        primaryTextColor: "#29282d",
+        primaryBorderColor: "#6d4aff",
+        lineColor: "#68666f",
+        secondaryColor: "#f8f7fc",
+        tertiaryColor: "#ffffff"
+      }
+    });
+    await mermaid.run({ querySelector: ".mermaid" });
+  </script>
+  {% endif %}
+</body>
+</html>

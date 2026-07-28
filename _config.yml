@@ -1,0 +1,12 @@
+title: Igel Data
+description: Engineering notes on reliable data systems, correctness, and performance.
+url: https://igel-data.com
+markdown: kramdown
+permalink: pretty
+
+defaults:
+  - scope:
+      path: "blog"
+      type: "pages"
+    values:
+      layout: "post"
