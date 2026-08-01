@@ -225,6 +225,26 @@ a {
   margin-top: 8px;
 }
 
+.article-body table {
+  width: 100%;
+  margin: 32px 0;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--surface);
+  font-weight: 650;
+}
+
 .article-body hr {
   height: 1px;
   margin: 48px 0;
